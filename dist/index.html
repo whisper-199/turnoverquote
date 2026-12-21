@@ -1,0 +1,28 @@
+<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Calculate your costs and build an itemized move-out cleaning estimate in US dollars."><title>TurnoverQuote | Move-out cleaning estimates</title><link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script></head>
+<body><header><div class="wrap bar"><a href="./" class="brand"><svg width="29" height="29" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 13 11-9 11 9M6 11v13h16V11m-12 7 3 3 5-6"/></svg>TurnoverQuote</a><span class="pill">Early access</span></div></header>
+<main class="wrap"><section class="intro"><p class="eyebrow">FOR INDEPENDENT CLEANERS · USD</p><h1>Know your margin before you quote.</h1><p>Price a move-out clean using your own labor, supplies and travel costs. Send the customer a clear estimate without showing your costs.</p><button type="button" id="example">Load fictional example</button><p id="example-note" class="sample" hidden>Fictional example only. Replace these numbers with your own before using it for a real job.</p></section>
+<div class="layout"><form id="quote" novalidate>
+<section class="panel"><h2>Job costs</h2><p class="muted">Use total worker-hours: 2 cleaners × 3 hours = 6 worker-hours. Include your own paid time.</p><div class="fields">
+<label>Worker-hours<input id="hours" type="number" min="0" max="9999" step="0.25" placeholder="0"></label>
+<label>Labor cost per hour ($)<input id="labor" type="number" min="0" max="99999" step=".01" placeholder="0.00"></label>
+<label>Supplies ($)<input id="supplies" type="number" min="0" max="99999" step=".01" placeholder="0.00"></label>
+<label>Travel and parking ($)<input id="travel" type="number" min="0" max="99999" step=".01" placeholder="0.00"></label>
+<label>Other job costs ($)<input id="overhead" type="number" min="0" max="99999" step=".01" placeholder="Insurance, payroll costs, etc."></label>
+<label>Payment fee (%)<input id="fee" type="number" min="0" max="99" step=".01" value="0"></label>
+<label>Fixed payment fee ($)<input id="fixed" type="number" min="0" max="99999" step=".01" value="0"></label>
+<label>Target margin (%)<input id="target" type="number" min="0" max="99" step=".01" value="25"></label>
+</div></section>
+<section class="panel"><h2>Customer estimate</h2><p class="muted">Use a short job label rather than a full address. Details are not stored by the app.</p><div class="fields">
+<label>Your business name<input id="business" maxlength="70" placeholder="e.g. Bright Door Cleaning"></label>
+<label>Customer or job label<input id="customer" maxlength="70" placeholder="e.g. Willow apartment"></label>
+<label>Base move-out clean ($)<input id="base" type="number" min="0" max="99999" step=".01" placeholder="0.00"></label>
+<label>Tax amount, if applicable ($)<input id="tax" type="number" min="0" max="99999" step=".01" placeholder="0.00"></label>
+</div><div class="extras"><h3>Optional extras</h3><p class="muted">Only include agreed extras. Add their labor and supply costs above too.</p>
+<div id="addons"></div></div>
+<label>Scope and exclusions<textarea id="scope" rows="3" maxlength="450" placeholder="What’s included? What will be quoted separately?"></textarea></label></section>
+</form>
+<aside><section class="panel math"><h2>Private margin check</h2><p id="error" class="alert" role="alert" hidden></p>
+<dl><div><dt>Job cost before payment fees</dt><dd id="cost">—</dd></div><div><dt>Break-even price before tax</dt><dd id="break-even">—</dd></div><div><dt>Price for target margin before tax</dt><dd id="target-price">—</dd></div><div><dt>Estimated job profit</dt><dd id="profit">—</dd></div><div><dt>Estimated job margin</dt><dd id="margin">—</dd></div></dl>
+<p id="verdict" role="status" class="verdict">Enter your job costs and quote to check the margin.</p><p class="muted fine">Estimates use the fees you enter. Sales tax is excluded from revenue, but processing fees apply to the amount collected, including any tax entered. Not accounting or tax advice.</p></section>
+<section class="panel paper" aria-labelledby="preview"><div class="paper-head"><p class="eyebrow">CUSTOMER COPY</p><h2 id="preview">Move-out cleaning estimate</h2><p id="client-label" class="muted"></p></div><ul id="lines"></ul><div class="total"><span>Estimated total</span><strong id="total">$0.00</strong></div><p id="preview-scope" class="scope"></p><div class="buttons"><button id="copy" type="button" class="primary" disabled>Copy estimate</button><button id="print" type="button" disabled>Print / save PDF</button></div><p id="action-msg" role="status"></p><textarea id="copy-fallback" readonly rows="6" hidden aria-label="Estimate text to copy"></textarea></section>
+</aside></div></main></body></html>
