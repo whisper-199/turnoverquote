@@ -1,5 +1,7 @@
 export const money = x => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(x/100);
 export function calc(a){
+  const required=['hours','labor','supplies','travel','overhead','fee','fixed','target','quote','tax'];
+  if(a===null||typeof a!=='object'||Array.isArray(a)||required.some(key=>!Object.hasOwn(a,key)||!Number.isFinite(a[key])))throw Error('Complete all cost, rate, quote and tax values with numbers. Enter 0 only for known zero amounts.');
   for(const [key,n] of Object.entries(a)){
     const max=key==='hours'?9999:['fee','target'].includes(key)?99:500000;
     if(!Number.isFinite(n)||n<0||n>max)throw Error('Check values: amounts must be positive or zero, and rates below 100%.');

@@ -2,22 +2,22 @@
 <body><header><div class="wrap bar"><a href="./" class="brand"><svg width="29" height="29" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 13 11-9 11 9M6 11v13h16V11m-12 7 3 3 5-6"/></svg>TurnoverQuote</a><span class="pill">Early access</span></div></header>
 <main class="wrap"><section class="intro"><p class="eyebrow">FOR INDEPENDENT CLEANERS · USD</p><h1>Know your margin before you quote.</h1><p>Price a move-out clean using your own labor, supplies and travel costs. Send the customer a clear estimate without showing your costs.</p><button type="button" id="example">Load fictional example</button><p id="example-note" class="sample" hidden>Fictional example only. Replace these numbers with your own before using it for a real job.</p></section>
 <div class="layout"><form id="quote" novalidate>
-<section class="panel"><h2>Job costs</h2><p class="muted">Use total worker-hours: 2 cleaners × 3 hours = 6 worker-hours. Include your own paid time.</p><div class="fields">
-<label>Worker-hours<input id="hours" type="number" min="0" max="9999" step="0.25" placeholder="0"></label>
-<label>Labor cost per hour ($)<input id="labor" type="number" min="0" max="99999" step=".01" placeholder="0.00"></label>
-<label>Supplies ($)<input id="supplies" type="number" min="0" max="99999" step=".01" placeholder="0.00"></label>
-<label>Travel and parking ($)<input id="travel" type="number" min="0" max="99999" step=".01" placeholder="0.00"></label>
-<label>Other job costs ($)<input id="overhead" type="number" min="0" max="99999" step=".01" placeholder="Insurance, payroll costs, etc."></label>
-<label>Payment fee (%)<input id="fee" type="number" min="0" max="99" step=".01" value="0"></label>
-<label>Fixed payment fee ($)<input id="fixed" type="number" min="0" max="99999" step=".01" value="0"></label>
-<label>Target margin (%)<input id="target" type="number" min="0" max="99" step=".01" value="25"></label>
+<section class="panel"><h2>Job costs</h2><p class="muted">Use total worker-hours: 2 cleaners × 3 hours = 6 worker-hours. Include your own paid time. Every field below is required. Enter 0 only when a cost does not apply; a blank cost is unknown.</p><div class="fields">
+<label>Worker-hours<input id="hours" type="number" min="0" max="9999" step="0.25" placeholder="0" required></label>
+<label>Labor cost per hour ($)<input id="labor" type="number" min="0" max="99999" step=".01" placeholder="0.00" required></label>
+<label>Supplies ($)<input id="supplies" type="number" min="0" max="99999" step=".01" placeholder="0.00" required></label>
+<label>Travel and parking ($)<input id="travel" type="number" min="0" max="99999" step=".01" placeholder="0.00" required></label>
+<label>Other job costs ($)<input id="overhead" type="number" min="0" max="99999" step=".01" placeholder="Insurance, payroll costs, etc." required></label>
+<label>Payment fee (%)<input id="fee" type="number" min="0" max="99" step=".01" value="0" required></label>
+<label>Fixed payment fee ($)<input id="fixed" type="number" min="0" max="99999" step=".01" value="0" required></label>
+<label>Target margin (%)<input id="target" type="number" min="0" max="99" step=".01" value="25" required></label>
 </div></section>
 <section class="panel"><h2>Customer estimate</h2><p class="muted">Use a short job label rather than a full address. Details are not stored by the app.</p><div class="fields">
 <label>Your business name<input id="business" maxlength="70" placeholder="e.g. Bright Door Cleaning"></label>
 <label>Customer or job label<input id="customer" maxlength="70" placeholder="e.g. Willow apartment"></label>
-<label>Base move-out clean ($)<input id="base" type="number" min="0" max="99999" step=".01" placeholder="0.00"></label>
-<label>Tax amount, if applicable ($)<input id="tax" type="number" min="0" max="99999" step=".01" placeholder="0.00"></label>
-</div><div class="extras"><h3>Optional extras</h3><p class="muted">Only include agreed extras. Add their labor and supply costs above too.</p>
+<label>Base move-out clean ($, required)<input id="base" type="number" min="0" max="99999" step=".01" placeholder="0.00" required></label>
+<label>Tax amount ($, optional; blank means $0)<input id="tax" type="number" min="0" max="99999" step=".01" placeholder="0.00"></label>
+</div><div class="extras"><h3>Optional extras</h3><p class="muted">Only include agreed extras. Enter a price for each selected extra, or 0 if it is included at no charge. Add their labor and supply costs above too.</p>
 <div id="addons"></div></div>
 <label>Scope and exclusions<textarea id="scope" rows="3" maxlength="450" placeholder="What’s included? What will be quoted separately?"></textarea></label></section>
 </form>
